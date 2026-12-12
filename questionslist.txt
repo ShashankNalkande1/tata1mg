@@ -1,0 +1,52 @@
+tata 1mg sql analytics project - questions list
+dataset: january 2025 to october 2026
+
+q1 last month at a glance (october 2026)
+question: find total orders, delivered orders, delivered revenue, and average order value (aov) for october 2026
+reason: monthly executive summary to review order fulfillment efficiency and top-line pharmacy performance
+tables: orders
+
+q2 top cities by order volume
+question: find the top 10 cities with the highest number of orders and each city's percentage share of all orders
+reason: identifies primary demand hubs to guide warehouse capacity planning and regional inventory allocation
+tables: orders, customers, cities
+
+q3 express delivery sla breaches (> 60 minutes)
+question: calculate the percentage of express orders delivered after 60 minutes in each city
+reason: determines whether late express deliveries are a network-wide issue or isolated to specific city operations
+tables: orders, customers, cities
+
+q4 regional fever & cold demand growth (yoy)
+question: compare fever & cold product sales in september-october 2025 vs september-october 2026 by region, and compute the year-over-year growth percentage
+reason: evaluates whether the seasonal demand surge is nationwide or concentrated in specific geographic regions
+tables: orders, order_items, products, customers, cities
+
+q5 sudden spikes in fever panel lab bookings
+question: count weekly fever panel bookings per city from august 2026 onward, and identify weeks with > 50% week-over-week growth (minimum 15 bookings)
+reason: early-warning signal to allocate phlebotomist capacity in cities experiencing acute diagnostic demand spikes
+tables: lab_bookings, lab_tests, phlebotomists, cities
+
+q6 fever & cold stockouts by city and product
+question: identify fever & cold products marked as out of stock during september-october 2026 (minimum 5 affected orders), showing affected orders and units lost
+reason: pinpoints critical sku-level availability gaps during peak seasonal demand
+tables: order_items, orders, products, customers, cities
+
+q7 top 3 phlebotomists per city
+question: rank phlebotomists within each city by completed sample collections, returning the top 3 ranks (including ties)
+reason: recognizes high-performing field staff and surfaces missed-collection rates across city hubs
+tables: lab_bookings, phlebotomists, cities
+
+q8 customer savings from generic medicine substitution
+question: calculate the number of items switched to generics, their percentage share, and total customer savings per category
+reason: quantifies the financial value delivered to patients through tata 1mg's generic substitution program
+tables: order_items, products
+
+q9 pune express delivery bottleneck hours
+question: find the hour of the day when express orders in pune have the highest average delivery time
+reason: diagnoses hourly operational bottlenecks in pune (the city with the highest express sla breach rate in q3)
+tables: orders, customers, cities
+
+q10 acquisition channel performance by average order value (aov)
+question: identify which customer acquisition channel brings customers with the highest average order value (delivered orders)
+reason: guides marketing budget allocation by comparing customer value (aov) against total revenue scale across acquisition channels
+tables: customers, orders
